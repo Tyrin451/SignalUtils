@@ -1,0 +1,11 @@
+[project]
+name = "signalutils"
+version = "0.1.0"
+description = "Projet de librairie pour la manipulation d'accélérogramme, de spectre de réponse et de DSP."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.3.5",
+    "scipy>=1.16.3",
+    "tqdm>=4.67.1",
+]
