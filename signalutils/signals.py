@@ -388,7 +388,16 @@ class TimeSignal(Signal):
                     spectres[i, 1, j] = max_resp / omega[j]
                     spectres[i, 2, j] = max_resp
         elif method == "NIGAM_C":
-            spectres = spec_osci(self.x, self.y, f0, xi)
+            if spec_osci is None:
+                logging.warning("Module spec_osci non disponible, utilisation de la version Python (plus lente).")
+                # Fallback to NIGAM python implementation
+                for i, xi0 in enumerate(xi):
+                    result = np.max(
+                        np.abs([NIGAM(f, xi0, self.x, self.y) for f in f0]), axis=2
+                    )
+                    spectres[i, :, :] = result.T
+            else:
+                spectres = spec_osci(self.x, self.y, f0, xi)
         else:
             raise NotImplementedError(f"Méthode {method} non implémentée")
 
